@@ -1,0 +1,17 @@
+﻿
+> jelajah-tarakan@1.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/CoolYeah/Semester5/RekayasaPerangaktLunak/PAS/JelajahTarakan[39m
+
+ [32m✓[39m 05_TEST_EVIDENCE/business-rules.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 4680[2mms[22m[39m
+   [33m[2m✓[22m[39m JelajahTarakan PAS Test Suite (TC-01 to TC-10)[2m > [22mTC-03 (FR-03 & NFR-03): creates reservation atomically, issues bookingCode, and decrements quota [33m 372[2mms[22m[39m
+   [33m[2m✓[22m[39m JelajahTarakan PAS Test Suite (TC-01 to TC-10)[2m > [22mTC-04 (FR-03 & Edge Case 1): rejects overbooking/non-positive counts and prevents concurrent race overbooking [33m 433[2mms[22m[39m
+   [33m[2m✓[22m[39m JelajahTarakan PAS Test Suite (TC-01 to TC-10)[2m > [22mTC-05 (FR-04 & State Machine): enforces PENDING -> CONFIRMED -> COMPLETED and rejects invalid transitions [33m 450[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 00:53:28
+[2m   Duration [22m 5.06s[2m (transform 52ms, setup 0ms, collect 175ms, tests 4.68s, environment 0ms, prepare 71ms)[22m
+
