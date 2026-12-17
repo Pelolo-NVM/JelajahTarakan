@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  MANAGER
+  ADMIN
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(USER)
+  createdAt    DateTime      @default(now())
+
+  managedDestinations Destination[] @relation("DestinationManager")
+  reservations        Reservation[]
+  reviews             Review[]
+}
+
+model Destination {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  location    String
+  description String
+  facilities  String     @default("")
+  ticketPrice Int
+  imageUrl    String
+  managerId   String
+  createdAt   DateTime   @default(now())
+
+  manager   User       @relation("DestinationManager", fields: [managerId], references: [id])
+  schedules Schedule[]
+  reviews   Review[]
+}
+
+model Schedule {
+  id             String        @id @default(cuid())
+  destinationId  String
+  visitDate      DateTime
+  timeSlot       String
+  maxQuota       Int
+  availableQuota Int
+  isActive       Boolean       @default(true)
+
+  destination  Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+
+  @@index([destinationId, visitDate])
+}
+
+model Reservation {
+  id           String            @id @default(cuid())
+  bookingCode  String            @unique
+  userId       String
+  scheduleId   String
+  visitorCount Int
+  totalPrice   Int
+  status       ReservationStatus @default(PENDING)
+  cancelReason String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id])
+  schedule Schedule @relation(fields: [scheduleId], references: [id])
+  review   Review?
+
+  @@index([userId])
+  @@index([scheduleId])
+}
+
+model Review {
+  id            String   @id @default(cuid())
+  reservationId String   @unique
+  userId        String
+  destinationId String
+  rating        Int
+  comment       String
+  createdAt     DateTime @default(now())
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id])
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@index([destinationId])
+}
