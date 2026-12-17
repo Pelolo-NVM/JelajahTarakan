@@ -51,10 +51,10 @@ Dokumen ini disusun sesuai format **Lampiran F (Daftar Risiko)**, **Lampiran G (
 
 | Tanggal | Nama | Aktivitas | Artefak/Commit Git | Bukti |
 | :--- | :--- | :--- | :--- | :--- |
-| 17 Des 2026 | Febryano Putra | Inisialisasi proyek Next.js 15, skema Prisma SQLite (`User`, `Destination`, `Schedule`, `Reservation`, `Review`), dan skrip `seed.ts` (3 akun demo + 3 destinasi Tarakan). | *(Belum di-commit ke Git; lihat `07_GIT_EVIDENCE/`)* | `prisma/schema.prisma`, `prisma/seed.ts` |
-| 17 Des 2026 | Febryano Putra | Implementasi autentikasi `bcryptjs`/`jose`, middleware RBAC `403`, aturan bisnis transaksi atomik anti-overbooking, dan seluruh API route handlers. | *(Belum di-commit ke Git; lihat `07_GIT_EVIDENCE/`)* | `src/lib/auth.ts`, `src/lib/reservation-rules.ts`, `src/app/api/*` |
-| 17 Des 2026 | Febryano Putra | Pengembangan antarmuka katalog, detail destinasi, riwayat reservasi, dasbor pengelola, dasbor admin, logo SVG kustom, dan perombakan desain *minimalist glasscore* (CR-01). | *(Belum di-commit ke Git; lihat `07_GIT_EVIDENCE/`)* | `src/app/*`, `src/components/*`, `public/images/destinations/*` |
-| 18 Des 2026 | Febryano Putra | Penyusunan 10 kasus uji otomatis Vitest, pengujian HTTP/SSR E2E, dan finalisasi dokumentasi pengumpulan PAS. | *(Belum di-commit ke Git; lihat `07_GIT_EVIDENCE/`)* | `05_TEST_EVIDENCE/*`, `PAS_RPL_2440304020_FEBRYANO_PUTRA/*` |
+| 17 Des 2026 | Febryano Putra | Inisialisasi proyek Next.js 15, skema Prisma SQLite (`User`, `Destination`, `Schedule`, `Reservation`, `Review`), dan skrip `seed.ts` (3 akun demo + 3 destinasi Tarakan). | `b695ba9`, `d1e30d3` (`main`) | `prisma/schema.prisma`, `prisma/seed.ts` |
+| 17 Des 2026 | Febryano Putra | Implementasi autentikasi `bcryptjs`/`jose`, middleware RBAC `403`, aturan bisnis transaksi atomik anti-overbooking, dan seluruh API route handlers. | `b9be685` (`main`) | `src/lib/auth.ts`, `src/lib/reservation-rules.ts`, `src/app/api/*` |
+| 17 Des 2026 | Febryano Putra | Pengembangan antarmuka katalog, detail destinasi, riwayat reservasi, dasbor pengelola, dasbor admin, logo SVG kustom, dan perombakan desain *minimalist glasscore* (CR-01). | `93801ba` (`feat/ui-glasscore`), `4e206d3` (`merge`) | `src/app/*`, `src/components/*`, `public/images/destinations/*` |
+| 18 Des 2026 | Febryano Putra | Penyusunan 10 kasus uji otomatis Vitest, pengujian HTTP/SSR E2E, dan finalisasi dokumentasi pengumpulan PAS. | `4c6d0e8`, `9f0aa06` (`tag: v1.0.0`) | `05_TEST_EVIDENCE/*`, `PAS_RPL_2440304020_FEBRYANO_PUTRA/*` |
 
 ---
 

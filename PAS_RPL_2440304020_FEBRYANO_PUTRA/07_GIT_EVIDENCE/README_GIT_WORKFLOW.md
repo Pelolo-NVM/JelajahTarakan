@@ -1,45 +1,28 @@
-# Bukti & Panduan Repositori Git (`07_GIT_EVIDENCE`)
+# Bukti & Ringkasan Repositori Git (`07_GIT_EVIDENCE`)
 
-**Catatan Status Jujur (Sesuai Bagian 4.5 & Bagian 9 Buku Panduan PAS):**  
-Saat paket dokumentasi ini disusun, direktori kerja proyek belum diinisialisasi sebagai repositori Git (`.git` belum dibuat). Agar memenuhi syarat pengumpulan `07_GIT_EVIDENCE` (README, riwayat commit yang wajar, pesan commit yang jelas, dan tautan/log repositori), jalankan langkah berikut sebelum mengunggah folder ke Google Drive.
+Repositori Git lokal telah diinisialisasi di root proyek (`JelajahTarakan/.git`) dengan cabang utama `main`, cabang fitur `feat/ui-glasscore` (di-*merge* ke `main`), dan penanda versi rilis `v1.0.0`.
 
 ---
 
-## 1. Perintah Inisialisasi & Commit Bertahap (PowerShell)
+## Ringkasan Commit Utama
 
-Jalankan di direktori root proyek `D:\CoolYeah\Semester5\RekayasaPerangaktLunak\PAS\JelajahTarakan`:
+* `b695ba9`: `chore: initialize nextjs typescript project and documentation`
+* `d1e30d3`: `feat(db): add prisma sqlite schema, seed data, and tarakan destination images`
+* `b9be685`: `feat(api): implement jwt auth, rbac middleware, atomic reservations, and reports`
+* `93801ba` (`feat/ui-glasscore`): `feat(ui): build glasscore catalog, booking flow, brand logo, and role dashboards`
+* `4e206d3`: `merge: integrate glasscore ui and role dashboards into main`
+* `4c6d0e8`: `test: add 10 automated business rule tests and http e2e verification`
+* `9f0aa06`: `docs(pas): add complete PAS 2026 submission artifacts and templates`
 
-```powershell
-git init -b main
+Log lengkap beserta statistik perubahan berkas tersimpan pada:
+* `git-log-history.txt` (`git log --stat --decorate`)
+* `git-graph-summary.txt` (`git log --oneline --graph --all --decorate`)
 
-git add package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs vitest.config.ts .gitignore .env.example prd-design-system---jelajahtarakan-pas-rpl.md
-git commit -m "chore: setup nextjs typescript tailwind and project configuration"
+---
 
-git add prisma/ public/
-git commit -m "feat(db): add prisma sqlite schema, seed script, and tarakan assets"
-
-git add src/lib/ src/middleware.ts src/app/api/
-git commit -m "feat(api): implement jwt auth, rbac middleware, atomic booking, and reports api"
-
-git add src/app/ src/components/
-git commit -m "feat(ui): build glasscore catalog, booking flow, brand logo, and role dashboards"
-
-git add 05_TEST_EVIDENCE/
-git commit -m "test: add 10 automated test cases and http e2e verification"
-```
-
-## 2. Ekspor Bukti Log & Tag Versi Final ke Folder Pengumpulan
-
-```powershell
-git tag v1.0.0
-git log --stat --decorate > .\PAS_RPL_2440304020_FEBRYANO_PUTRA\07_GIT_EVIDENCE\git-log-history.txt
-git log --oneline --graph --all --decorate > .\PAS_RPL_2440304020_FEBRYANO_PUTRA\07_GIT_EVIDENCE\git-graph-summary.txt
-```
-
-## 3. Unggah ke GitHub (Opsional jika melampirkan tautan repositori)
+## Langkah Opsional Jika Mengunggah ke GitHub
 
 ```powershell
 git remote add origin https://github.com/<username>/JelajahTarakan.git
-git push -u origin main --tags
+git push -u origin main feat/ui-glasscore --tags
 ```
-Setelah selesai, cantumkan URL repositori pada file log atau tangkapan layar halaman commit GitHub ke dalam folder `07_GIT_EVIDENCE` ini, lalu perbarui kolom `Artefak/Commit Git` pada Lampiran H.

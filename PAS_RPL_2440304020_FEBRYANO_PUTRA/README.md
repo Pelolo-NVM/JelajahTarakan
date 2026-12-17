@@ -42,7 +42,7 @@
 * [x] Fungsi inti dapat didemonstrasikan (katalog, reservasi kuota, *overbooking* error, pembatalan, ulasan, dasbor pengelola & admin).
 * [x] Minimal 8 kasus uji (*test case*) tersedia (`10` kasus uji `TC-01`..`TC-10` lulus `10/10`).
 * [x] Matriks keterlacakan (*Traceability Matrix*) lengkap.
-* [ ] Riwayat Git dapat diperiksa *(ikuti panduan pada `07_GIT_EVIDENCE/README_GIT_WORKFLOW.md` untuk menjalankan `git init`, commit, dan ekspor `git-log-history.txt` sebelum mengunggah ke Drive)*.
+* [x] Riwayat Git dapat diperiksa (`main`, branch `feat/ui-glasscore`, tag `v1.0.0`, serta berkas log di `07_GIT_EVIDENCE/`).
 * [x] Minimal 3 risiko dan 1 Permintaan Perubahan (CR) tersedia (`6` risiko `R-01`..`R-06` dan `2` CR `CR-01`..`CR-02`).
 * [x] Laporan dan referensi rapi sesuai template Bab I sampai VII + Lampiran A sampai I.
 * [x] Presentasi/demonstrasi sudah disiapkan alurnya (`08_PRESENTASI/`).
