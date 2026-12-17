@@ -51,14 +51,14 @@
 
 | Kebutuhan | Desain / Modul | Kasus Uji | Bukti | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| FR-01 | UC-02 / `src/lib/auth.ts`, `src/middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-02 | UC-01 / `src/app/page.tsx`, `src/app/destinations/[slug]/page.tsx` | TC-02 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-03 | UC-03 / `createReservationAtomic`, `ReservationForm.tsx` | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-04 | UC-07 / `transitionReservationStatusAtomic`, `ManagerDashboardClient.tsx` | TC-05 | `vitest-output.txt` | PASS |
-| FR-05 | UC-04 / `transitionReservationStatusAtomic`, `MyReservationsClient.tsx` | TC-06 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-06 | UC-04 / `src/app/my-reservations/page.tsx` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-07 | UC-05 / `createReviewAtomic`, `MyReservationsClient.tsx` | TC-08 | `vitest-output.txt` | PASS |
-| FR-08 | UC-08, UC-11 / `src/lib/reports.ts`, `src/app/api/reports/route.ts` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-01 | UC-01 / `src/lib/auth.ts`, `src/middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-02 | UC-02 / `src/app/page.tsx`, `src/app/destinations/[slug]/page.tsx` | TC-02 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-03 | UC-03, UC-04 / `createReservationAtomic`, `ReservationForm.tsx` | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-04 | UC-08 / `transitionReservationStatusAtomic`, `ManagerDashboardClient.tsx` | TC-05 | `vitest-output.txt` | PASS |
+| FR-05 | UC-05, UC-04 / `transitionReservationStatusAtomic`, `MyReservationsClient.tsx` | TC-06 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-06 | UC-06 / `src/app/my-reservations/page.tsx` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-07 | UC-07 / `createReviewAtomic`, `MyReservationsClient.tsx` | TC-08 | `vitest-output.txt` | PASS |
+| FR-08 | UC-09, UC-10 / `src/lib/reports.ts`, `src/app/api/reports/route.ts` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
 | NFR-01 | ARCH-01 / `prisma/schema.prisma` (`@@index`) | TC-10 | `vitest-output.txt` | PASS |
 | NFR-02 | ARCH-01 / `bcryptjs` + `jose` + `middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
 | NFR-03 | SEQ-01 / `$transaction` conditional `availableQuota >= visitorCount` | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |

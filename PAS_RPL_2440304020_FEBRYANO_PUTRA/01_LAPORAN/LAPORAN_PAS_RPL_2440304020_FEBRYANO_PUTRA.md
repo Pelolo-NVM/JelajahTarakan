@@ -104,25 +104,34 @@ Kebutuhan inti (`FR-01` s.d. `FR-05` dan `NFR-02`, `NFR-03`) diprioritaskan pali
 
 ## BAB III: Desain dan Arsitektur
 
-Seluruh diagram UML lengkap tersedia di folder `03_UML_ARSITEKTUR/ARSITEKTUR_DAN_DIAGRAM_UML.md`. Ringkasan rancangan per sub-bagian adalah sebagai berikut:
+Seluruh aset gambar diagram UML tersimpan di `03_UML_ARSITEKTUR/images/` dan dijelaskan pada `03_UML_ARSITEKTUR/ARSITEKTUR_DAN_DIAGRAM_UML.md`.
 
 ### 3.1 Use Case Diagram
-Sistem memetakan tiga aktor (`USER`, `MANAGER`, `ADMIN`) ke 11 use case inti (`UC-01` s.d. `UC-11`), mencakup katalog publik, autentikasi, pembuatan dan pembatalan reservasi, ulasan, pengelolaan jadwal/kuota, verifikasi status, CRUD master destinasi, manajemen peran, dan laporan rekapitulasi.
+![Use Case Diagram JelajahTarakan](../03_UML_ARSITEKTUR/images/01-use-case-diagram.jpg)
+
+Sistem memetakan tiga aktor (`Wisatawan`, `Pengelola Wisata`, dan `Administrator`) ke 10 use case inti (`UC-01` s.d. `UC-10`), mencakup login & RBAC (`UC-01`), katalog & jadwal (`UC-02`), reservasi (`UC-03`) & pembatalan (`UC-05`) yang keduanya meng-include validasi/pembaruan kuota (`UC-04`), riwayat (`UC-06`) yang di-extend oleh ulasan (`UC-07`), verifikasi status (`UC-08`), laporan rekap (`UC-09`), serta kelola destinasi, jadwal kuota, dan akun (`UC-10`).
 
 ### 3.2 Activity Diagram & Sequence Diagram
-* **Activity Diagram:** Menggambarkan alur penuh pemesanan tiket mulai dari pencarian destinasi, pemilihan jadwal, pemeriksaan kuota, verifikasi pengelola (`PENDING -> CONFIRMED -> COMPLETED` atau `CANCELLED`), hingga pemberian ulasan.
-* **Sequence Diagram:** Memetakan interaksi `ReservationForm -> POST /api/reservations -> createReservationAtomic -> Prisma $transaction` untuk pemesanan dan `PATCH /api/reservations/[id]/status -> transitionReservationStatusAtomic` untuk pembatalan + pemulihan kuota.
+![Activity Diagram JelajahTarakan](../03_UML_ARSITEKTUR/images/02-activity-diagram.jpg)
+
+![Sequence Diagram JelajahTarakan](../03_UML_ARSITEKTUR/images/03-sequence-diagram.jpg)
+
+* **Activity Diagram:** Menggambarkan alur penuh pemesanan tiket mulai dari login, pemilihan destinasi dan jadwal, validasi kuota (`Jumlah > 0` dan `Jumlah <= Sisa Kuota`), penyimpanan reservasi atomik (`Menunggu Konfirmasi`), opsi pembatalan dengan pengembalian kuota, verifikasi pengelola (`Dikonfirmasi` -> `Selesai`), hingga pemberian ulasan dan pembaruan rating laporan.
+* **Sequence Diagram:** Memetakan interaksi `Wisatawan -> Web UI (Glass) -> Controller & RBAC -> Quota & Reservation Service -> Relational DB` untuk pemesanan (`POST /api/reservations`), pembaruan status oleh `Pengelola Wisata` (`PATCH /api/reservations/[id]/status`), dan pengiriman ulasan (`POST /api/reviews`).
 
 ### 3.3 Class Diagram / Data Model
-Model data didefinisikan pada `prisma/schema.prisma` dengan lima entitas berelasi: `User`, `Destination`, `Schedule`, `Reservation`, dan `Review`, serta dua tipe enumerasi (`Role` dan `ReservationStatus`). Aturan kunci unik diterapkan pada `User.email`, `Destination.slug`, `Reservation.bookingCode`, dan `Review.reservationId`.
+![Class Diagram JelajahTarakan](../03_UML_ARSITEKTUR/images/04-class-diagram.jpg)
+
+Model data diimplementasikan pada `prisma/schema.prisma` dengan lima entitas berelasi: `User`, `Destination`, `Schedule`, `Reservation`, dan `Review`, serta dua tipe enumerasi (`Role` dan `ReservationStatus`). Aturan kunci unik diterapkan pada `User.email`, `Destination.slug`, `Reservation.bookingCode`, dan `Review.reservationId`.
 
 ### 3.4 Diagram Arsitektur
-Aplikasi memakai arsitektur Full-Stack Next.js 15 App Router:
-* Lapisan Presentasi (React Server/Client Components + Tailwind CSS *glasscore*).
-* Lapisan Proteksi Rute (`src/middleware.ts`).
-* Lapisan API Route Handlers (`src/app/api/*`).
-* Lapisan Logika Domain (`src/lib/reservation-rules.ts`, `src/lib/reports.ts`, `src/lib/auth.ts`).
-* Lapisan Persistensi (`Prisma ORM` -> SQLite `prisma/dev.db`).
+![Diagram Arsitektur JelajahTarakan](../03_UML_ARSITEKTUR/images/05-architecture-diagram.jpg)
+
+Aplikasi memakai arsitektur 4 lapis berbasis Next.js 15 App Router:
+* **1. Client / Presentation Layer:** Antarmuka Wisatawan, Dashboard Pengelola, dan Panel Administrator dengan gaya *minimalist glasscore*.
+* **2. Application Layer:** `src/middleware.ts` untuk validasi sesi & hak akses RBAC 3 peran (`403` jika tidak sah) dan Route Controllers (`/api/*`).
+* **3. Business Logic Layer:** Layanan inti di `src/lib/` (`reservation-rules.ts`, `reports.ts`, `auth.ts`).
+* **4. Data Layer:** Basis data relasional SQLite (`prisma/dev.db`) melalui Prisma ORM.
 
 ### 3.5 Keputusan Desain
 1. **Pemilihan Next.js App Router + Prisma + SQLite:** Dipilih agar frontend, API backend, dan database lokal berada dalam satu proyek terpadu yang mudah dijalankan tanpa instalasi server database eksternal saat evaluasi PAS.
@@ -180,14 +189,14 @@ Pengujian memadukan pengujian unit/integrasi terisolasi terhadap database SQLite
 ### 5.4 Matriks Keterlacakan (Traceability Matrix)
 | Kebutuhan | Desain / Modul | Kasus Uji | Bukti | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| FR-01 | `UC-02`, `src/lib/auth.ts`, `src/middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-02 | `UC-01`, `src/app/page.tsx`, `src/app/destinations/[slug]/page.tsx` | TC-02 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-03 | `UC-03`, `createReservationAtomic`, `ReservationForm.tsx` | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-04 | `UC-07`, `transitionReservationStatusAtomic`, `ManagerDashboardClient.tsx` | TC-05 | `vitest-output.txt` | PASS |
-| FR-05 | `UC-04`, `transitionReservationStatusAtomic`, `MyReservationsClient.tsx` | TC-06 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-06 | `UC-04`, `src/app/my-reservations/page.tsx` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
-| FR-07 | `UC-05`, `createReviewAtomic`, `MyReservationsClient.tsx` | TC-08 | `vitest-output.txt` | PASS |
-| FR-08 | `UC-08`, `UC-11`, `src/lib/reports.ts`, `src/app/api/reports/route.ts` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-01 | `UC-01`, `src/lib/auth.ts`, `src/middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-02 | `UC-02`, `src/app/page.tsx`, `src/app/destinations/[slug]/page.tsx` | TC-02 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-03 | `UC-03`, `UC-04`, `createReservationAtomic`, `ReservationForm.tsx` | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-04 | `UC-08`, `transitionReservationStatusAtomic`, `ManagerDashboardClient.tsx` | TC-05 | `vitest-output.txt` | PASS |
+| FR-05 | `UC-05`, `UC-04`, `transitionReservationStatusAtomic`, `MyReservationsClient.tsx` | TC-06 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-06 | `UC-06`, `src/app/my-reservations/page.tsx` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
+| FR-07 | `UC-07`, `createReviewAtomic`, `MyReservationsClient.tsx` | TC-08 | `vitest-output.txt` | PASS |
+| FR-08 | `UC-09`, `UC-10`, `src/lib/reports.ts`, `src/app/api/reports/route.ts` | TC-09 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
 | NFR-01 | `ARCH-01`, `prisma/schema.prisma` (`@@index`) | TC-10 | `vitest-output.txt` | PASS |
 | NFR-02 | `ARCH-01`, `bcryptjs` + `jose` + `middleware.ts` | TC-01, TC-07 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
 | NFR-03 | `SEQ-01`, `$transaction` conditional decrement | TC-03, TC-04 | `vitest-output.txt`, `http-e2e-output.txt` | PASS |
@@ -201,7 +210,7 @@ Seluruh tujuan proyek dan kebutuhan fungsional (`FR-01` s.d. `FR-08`) serta inte
 ## BAB VI: Bukti Proses Rekayasa
 
 ### 6.1 Git dan Konfigurasi
-Konfigurasi proyek dikelola melalui `.gitignore` (mengabaikan `node_modules/`, `.next/`, `.env`, dan `prisma/dev.db`), `.env.example`, serta `package.json`. Panduan inisialisasi repositori Git dan ekspor log commit tersedia di `07_GIT_EVIDENCE/README_GIT_WORKFLOW.md`.
+Repositori Git telah diinisialisasi dan di-push ke GitHub (https://github.com/Pelolo-NVM/JelajahTarakan.git) dengan cabang `main`, cabang fitur `feat/ui-glasscore`, serta tag rilis `v1.0.0`. Konfigurasi proyek dikelola melalui `.gitignore` (mengabaikan `node_modules/`, `.next/`, `.env`, dan `prisma/dev.db`), `.env.example`, serta `package.json`. Log commit lengkap tersedia di `07_GIT_EVIDENCE/git-log-history.txt`.
 
 ### 6.2 Manajemen Risiko
 Ringkasan 6 risiko utama (`R-01` s.d. `R-06`, termasuk *overbooking* konkuren, akses lintas peran, manipulasi status ilegal, ulasan fiktif, kebocoran sesi, dan kehilangan berkas SQLite) terdokumentasi lengkap pada `06_RISK_MAINTENANCE/RISK_AND_MAINTENANCE_PLAN.md`.
