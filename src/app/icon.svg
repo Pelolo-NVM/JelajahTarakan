@@ -1,0 +1,18 @@
+<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jt-fav-bg" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1915" />
+      <stop offset="100%" stop-color="#0E0C0A" />
+    </linearGradient>
+    <linearGradient id="jt-fav-sun" x1="14" y1="10" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9E2C" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="41" height="41" rx="11.5" fill="url(#jt-fav-bg)" stroke="#FF6B00" stroke-opacity="0.65" stroke-width="1.5" />
+  <circle cx="22" cy="18.5" r="7.5" fill="url(#jt-fav-sun)" />
+  <path d="M22 7.5L25.4 16.5L22 14.6L18.6 16.5L22 7.5Z" fill="#FAF7F5" />
+  <path d="M8.5 26.5C12.2 21.8 16.4 20.6 20.8 23.2C24.5 25.4 29.2 24.4 35.5 20.5V27.5H8.5V26.5Z" fill="#141210" />
+  <path d="M8.5 29.5C13 27.3 17.5 27.3 22 29.5C26.5 31.7 31 31.7 35.5 29.5" stroke="#FF9E2C" stroke-width="2.1" stroke-linecap="round" />
+  <path d="M11.5 34.2C15 32.6 18.5 32.6 22 34.2C25.5 35.8 29 35.8 32.5 34.2" stroke="#FF6B00" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85" />
+</svg>
