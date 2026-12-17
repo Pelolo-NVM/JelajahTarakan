@@ -1,6 +1,8 @@
 # Bukti & Ringkasan Repositori Git (`07_GIT_EVIDENCE`)
 
-Repositori Git lokal telah diinisialisasi di root proyek (`JelajahTarakan/.git`) dengan cabang utama `main`, cabang fitur `feat/ui-glasscore` (di-*merge* ke `main`), dan penanda versi rilis `v1.0.0`.
+**URL Repositori Remote:** https://github.com/Pelolo-NVM/JelajahTarakan.git
+
+Repositori Git lokal telah diinisialisasi di root proyek (`JelajahTarakan/.git`) dan sudah di-push ke GitHub dengan cabang utama `main`, cabang fitur `feat/ui-glasscore` (di-*merge* ke `main`), serta penanda versi rilis `v1.0.0`.
 
 ---
 
