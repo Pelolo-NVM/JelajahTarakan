@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0b0a09;
+  --surface-card: #12100e;
+  --surface-elevated: #191613;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 158, 44, 0.38);
+  --accent-primary: #ff6b00;
+  --accent-warm: #ff9e2c;
+  --text-primary: #faf7f5;
+  --text-secondary: #b5afa9;
+  --text-muted: #9a938c;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      [tabindex]:not([tabindex="-1"])
+    ):focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 3px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single focal CTA button with subtle warm glow */
+.btn-primary-cta {
+  background: linear-gradient(135deg, #ff740f 0%, #ff9e2c 100%);
+  color: #0b0a09;
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 200ms ease, filter 160ms ease;
+}
+
+.btn-primary-cta:hover:not(:disabled) {
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.32);
+  filter: brightness(1.04);
+}
+
+.btn-primary-cta:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary-cta:disabled {
+  opacity: 0.5;
+}
+
+/* Authentic Glasscore surfaces: layered translucent glass with crisp specular top edge */
+.glass-navbar {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 24, 21, 0.72) 0%,
+    rgba(16, 14, 12, 0.68) 100%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    165deg,
+    rgba(30, 26, 22, 0.66) 0%,
+    rgba(18, 15, 13, 0.74) 100%
+  );
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-hud {
+  background-color: rgba(14, 12, 10, 0.78);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-modal {
+  background: linear-gradient(
+    165deg,
+    rgba(34, 29, 25, 0.88) 0%,
+    rgba(20, 17, 15, 0.92) 100%
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+}
+
+/* Editorial surface for quiet architectural containers */
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: min(90dvh, 720px);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(7, 6, 5, 0.76);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+@container (width < 680px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody tr {
+    margin-block-end: 0.875rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.875rem;
+    background-color: rgba(24, 21, 18, 0.7);
+  }
+
+  .responsive-table tbody td,
+  .responsive-table tbody th {
+    padding: 0.35rem 0;
+    border: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: right;
+  }
+
+  .responsive-table tbody td[data-label]::before,
+  .responsive-table tbody th[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
