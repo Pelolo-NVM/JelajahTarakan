@@ -1,10 +1,12 @@
-﻿* 9cc1ec1 (HEAD -> main) docs(git): export git log and graph evidence
-* 7bbf231 (tag: v1.0.0) docs(git): record commit hashes in contribution log and checklist
+﻿* 9ee890d (HEAD -> main) docs(git): add github repository URL to git evidence
+* 7564755 (tag: v1.0.0, origin/main) docs(git): normalize git log evidence to utf8
+* 9cc1ec1 docs(git): export git log and graph evidence
+* 7bbf231 docs(git): record commit hashes in contribution log and checklist
 * 9f0aa06 docs(pas): add complete PAS 2026 submission artifacts and templates
 * 4c6d0e8 test: add 10 automated business rule tests and http e2e verification
 *   4e206d3 merge: integrate glasscore ui and role dashboards into main
 |\  
-| * 93801ba (feat/ui-glasscore) feat(ui): build glasscore catalog, booking flow, brand logo, and role dashboards
+| * 93801ba (origin/feat/ui-glasscore, feat/ui-glasscore) feat(ui): build glasscore catalog, booking flow, brand logo, and role dashboards
 |/  
 * b9be685 feat(api): implement jwt auth, rbac middleware, atomic reservations, and reports
 * d1e30d3 feat(db): add prisma sqlite schema, seed data, and tarakan destination images

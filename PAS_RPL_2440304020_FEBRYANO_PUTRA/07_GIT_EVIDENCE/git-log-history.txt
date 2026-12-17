@@ -1,4 +1,23 @@
-﻿commit 9cc1ec196066b60490cfadc397b0ea579058db6a (HEAD -> main)
+﻿commit 9ee890dee8dd772a6c9bc83d200c5cbed36f4e29 (HEAD -> main)
+Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
+Date:   Fri Dec 18 01:00:57 2026 +0800
+
+    docs(git): add github repository URL to git evidence
+
+ .../07_GIT_EVIDENCE/README_GIT_WORKFLOW.md                            | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 75647559345153df33717ad1d8324f0c540d56ff (tag: v1.0.0, origin/main)
+Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
+Date:   Fri Dec 18 00:58:05 2026 +0800
+
+    docs(git): normalize git log evidence to utf8
+
+ .../07_GIT_EVIDENCE/git-graph-summary.txt            | Bin 1436 -> 766 bytes
+ .../07_GIT_EVIDENCE/git-log-history.txt              | Bin 14364 -> 7439 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 9cc1ec196066b60490cfadc397b0ea579058db6a
 Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
 Date:   Fri Dec 18 00:57:48 2026 +0800
 
@@ -8,7 +27,7 @@ Date:   Fri Dec 18 00:57:48 2026 +0800
  .../07_GIT_EVIDENCE/git-log-history.txt                 | Bin 0 -> 14364 bytes
  2 files changed, 0 insertions(+), 0 deletions(-)
 
-commit 7bbf231997811a8e3a06b5ae627a4095d13d1d53 (tag: v1.0.0)
+commit 7bbf231997811a8e3a06b5ae627a4095d13d1d53
 Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
 Date:   Fri Dec 18 00:57:47 2026 +0800
 
@@ -91,7 +110,7 @@ Date:   Fri Dec 18 00:57:27 2026 +0800
  src/middleware.ts                             |  72 +++++++
  21 files changed, 1669 insertions(+)
 
-commit 93801ba9186b381e4a091fb3a4bd3bbb60926c2a (feat/ui-glasscore)
+commit 93801ba9186b381e4a091fb3a4bd3bbb60926c2a (origin/feat/ui-glasscore, feat/ui-glasscore)
 Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
 Date:   Fri Dec 18 00:57:27 2026 +0800
 
