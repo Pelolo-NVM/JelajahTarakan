@@ -1,5 +1,7 @@
-﻿* 9ee890d (HEAD -> main) docs(git): add github repository URL to git evidence
-* 7564755 (tag: v1.0.0, origin/main) docs(git): normalize git log evidence to utf8
+﻿* 23ea74e (HEAD -> main) docs(uml): embed 5 diagram images and sync UC-01..UC-10 traceability
+* cbced75 (tag: v1.0.0, origin/main) docs(git): refresh exported git logs with remote tracking
+* 9ee890d docs(git): add github repository URL to git evidence
+* 7564755 docs(git): normalize git log evidence to utf8
 * 9cc1ec1 docs(git): export git log and graph evidence
 * 7bbf231 docs(git): record commit hashes in contribution log and checklist
 * 9f0aa06 docs(pas): add complete PAS 2026 submission artifacts and templates

@@ -1,4 +1,30 @@
-﻿commit 9ee890dee8dd772a6c9bc83d200c5cbed36f4e29 (HEAD -> main)
+﻿commit 23ea74efd2e156a437c1242ef8037efdfc8221a6 (HEAD -> main)
+Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
+Date:   Fri Dec 18 01:05:34 2026 +0800
+
+    docs(uml): embed 5 diagram images and sync UC-01..UC-10 traceability
+
+ .../LAPORAN_PAS_RPL_2440304020_FEBRYANO_PUTRA.md   |  49 ++--
+ .../SRS_REQUIREMENTS_JELAJAH_TARAKAN.md            |  16 +-
+ .../ARSITEKTUR_DAN_DIAGRAM_UML.md                  | 253 +++------------------
+ .../images/01-use-case-diagram.jpg                 | Bin 0 -> 119698 bytes
+ .../images/02-activity-diagram.jpg                 | Bin 0 -> 58199 bytes
+ .../images/03-sequence-diagram.jpg                 | Bin 0 -> 197866 bytes
+ .../03_UML_ARSITEKTUR/images/04-class-diagram.jpg  | Bin 0 -> 139418 bytes
+ .../images/05-architecture-diagram.jpg             | Bin 0 -> 221344 bytes
+ 8 files changed, 71 insertions(+), 247 deletions(-)
+
+commit cbced75e47f213d561356b7cc19fdfe16971f217 (tag: v1.0.0, origin/main)
+Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
+Date:   Fri Dec 18 01:00:58 2026 +0800
+
+    docs(git): refresh exported git logs with remote tracking
+
+ .../07_GIT_EVIDENCE/git-graph-summary.txt          |  8 ++++---
+ .../07_GIT_EVIDENCE/git-log-history.txt            | 25 +++++++++++++++++++---
+ 2 files changed, 27 insertions(+), 6 deletions(-)
+
+commit 9ee890dee8dd772a6c9bc83d200c5cbed36f4e29
 Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
 Date:   Fri Dec 18 01:00:57 2026 +0800
 
@@ -7,7 +33,7 @@ Date:   Fri Dec 18 01:00:57 2026 +0800
  .../07_GIT_EVIDENCE/README_GIT_WORKFLOW.md                            | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-commit 75647559345153df33717ad1d8324f0c540d56ff (tag: v1.0.0, origin/main)
+commit 75647559345153df33717ad1d8324f0c540d56ff
 Author: Pelolo-NVM <Febryanoputra0302@gmail.com>
 Date:   Fri Dec 18 00:58:05 2026 +0800
 
